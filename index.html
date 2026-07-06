@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delapena Hydro Ledger</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: #ffffff;
+            --primary-accent: #0284c7;
+            --primary-hover: #0369a1;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --receipt-bg: #f8fafc;
+            --receipt-border: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            box-sizing: border-box;
+        }
+
+        .dashboard-container {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative top accent line */
+        .dashboard-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #38bdf8, #0284c7);
+        }
+
+        .header-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-area h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--primary-accent);
+            margin: 0 0 4px 0;
+        }
+
+        .header-area p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 15px;
+            color: var(--text-dark);
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 2;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        #btnGenerate {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        }
+
+        #btnGenerate:hover {
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+        }
+
+        /* Unique styling variant for our reset action button */
+        #btnReset {
+            flex: 1;
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        #btnReset:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .badge-counter {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 5px;
+            border: 1px solid #bae6fd;
+        }
+
+        .output-wrapper {
+            background-color: var(--receipt-bg);
+            border: 1px dashed var(--receipt-border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            white-space: pre;
+            line-height: 1.5;
+            color: #334155;
+            min-height: 24px;
+        }
+
+        /* Displays placeholder instruction when structural receipt window text area is empty */
+        .output-wrapper:empty::before {
+            content: "Await processing execution...";
+            font-family: 'Segoe UI', sans-serif;
+            color: #94a3b8;
+            font-style: italic;
+            display: block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="header-area">
+        <h1>Delapena Water Co.</h1>
+        <p>Water Utility Billing</p>
+        <p>Brgy. Tejeros Convention, Rosario Cavite</p>
+    </div>
+    
+    <div class="form-group">
+        <label for="custName">Customer Identifier / Name</label>
+        <input type="text" id="custName" placeholder="e.g. Ashton Ivan G. Delapena">
+    </div>
+    
+    <div class="form-group">
+        <label for="consumption">Water Consumption (Cubic Meters)</label>
+        <input type="number" id="consumption" min="0" placeholder="0">
+    </div>
+    
+    <div class="form-group">
+        <label for="custType">Customer Type</label>
+        <select id="custType">
+            <option value="Regular">Regular Account</option>
+            <option value="Senior Citizen">Senior Citizen (25% Disc.)</option>
+            <option value="Solo Parent">Solo Parent (15% Disc.)</option>
+        </select>
+    </div>
+    
+    <div class="action-row">
+        <button id="btnGenerate">Commit & Generate Statement</button>
+        <button type="button" id="btnReset">Reset</button>
+    </div>
+    
+    <div>
+        <div class="badge-counter" id="counterDisplay">Logs Audited: 0</div>
+    </div>
+    
+    <div class="output-wrapper" id="receiptOutput"></div>
+</div>
+
+<script>
+    let logPipelineCount = 0;
+    
+    const APP_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxlg4ZABL0e2glZwco0k_X2QX6WlsVaEazyRQOJbS6NSYB0x8lmLLUL9dvAMzhcSkN6Fg/exec";
+
+    document.getElementById('btnGenerate').addEventListener('click', function() {
+        const nameField = document.getElementById('custName');
+        const consumptionField = document.getElementById('consumption');
+        const typeField = document.getElementById('custType');
+        
+        const customerName = nameField.value.trim();
+        const consumptionInput = consumptionField.value.trim();
+        const customerType = typeField.value;
+
+        // Input Validations
+        if (customerName === "") {
+            alert("Execution halted: A valid Customer Name is required.");
+            return;
+        }
+        if (consumptionInput === "" || isNaN(consumptionInput) || parseFloat(consumptionInput) < 0) {
+            alert("Execution halted: Volume parameter must be a non-negative digit.");
+            return;
+        }
+
+        const consumption = parseFloat(consumptionInput);
+        let tierRate = 0;
+
+        // Conditional Structure — Tier Assessment Matrix
+        if (consumption >= 0 && consumption <= 20) {
+            tierRate = 25.00;
+        } else if (consumption > 20 && consumption <= 40) {
+            tierRate = 35.00;
+        } else if (consumption > 40 && consumption <= 60) {
+            tierRate = 45.00;
+        } else if (consumption > 60) {
+            tierRate = 60.00;
+        }
+
+        const baseAmount = consumption * tierRate;
+        let policyDiscount = 0;
+
+        // Switch Statement — Policy Deductions
+        switch (customerType) {
+            case "Senior Citizen":
+                policyDiscount = 0.25;
+                break;
+            case "Solo Parent":
+                policyDiscount = 0.15;
+                break;
+            default:
+                policyDiscount = 0.00;
+        }
+
+        const finalDiscountAmount = baseAmount * policyDiscount;
+        const totalNetBill = baseAmount - finalDiscountAmount;
+
+        // Update Pipeline State Counter
+        logPipelineCount++;
+        document.getElementById('counterDisplay').innerText = `Logs Audited: ${logPipelineCount}`;
+
+        // Format Dynamic Text Output Stream
+        let canvasLayout = `================================\n`;
+        canvasLayout += `        DELAPENA BILLING\n`;
+        canvasLayout += `================================\n\n`;
+        canvasLayout += `Client Name  : ${customerName}\n`;
+        canvasLayout += `Class Profile: ${customerType}\n`;
+        canvasLayout += `Volume Meter : ${consumption.toFixed(0)} cu.m\n`;
+        canvasLayout += `Unit Rate    : ₱${tierRate.toFixed(2)} / cu.m\n`;
+        canvasLayout += `--------------------------------\n`;
+        canvasLayout += `Gross Base   : ₱${baseAmount.toFixed(2)}\n`;
+        canvasLayout += `Deductions   : ₱${finalDiscountAmount.toFixed(2)}\n`;
+        canvasLayout += `--------------------------------\n`;
+        canvasLayout += `TOTAL BILL   : ₱${totalNetBill.toFixed(2)}\n`;
+        canvasLayout += `================================`;
+
+        document.getElementById('receiptOutput').textContent = canvasLayout;
+
+        // Remote Endpoint Sheet Synchronization
+        if(APP_SCRIPT_ENDPOINT !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+            const dataPackage = {
+                timestamp: new Date().toLocaleString(),
+                customerName: customerName,
+                customerType: customerType,
+                consumption: consumption,
+                rate: tierRate,
+                amount: baseAmount,
+                discount: finalDiscountAmount,
+                totalBill: totalNetBill
+            };
+
+            fetch(APP_SCRIPT_ENDPOINT, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(dataPackage)
+            })
+            .then(() => console.log("Payload transmitted to ledger spreadsheet"))
+            .catch(err => console.error("Sync error occurred: ", err));
+        }
+    });
+
+    // --- RESET ACTION EVENT LISTENER ---
+    document.getElementById('btnReset').addEventListener('click', function() {
+        // Clear all form field input values using basic DOM updates
+        document.getElementById('custName').value = "";
+        document.getElementById('consumption').value = "";
+        document.getElementById('custType').selectedIndex = 0;
+        
+        // Wipe structural content from within the visual receipt template box wrapper
+        document.getElementById('receiptOutput').textContent = "";
+    });
+</script>
+
+</body>
+</html>
